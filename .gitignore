@@ -1,0 +1,18 @@
+# Built
+/TAME.exe
+/build/
+/build-log.txt
+/tests/obj/
+/tests/ark-launcher-tests/
+/tests/test-log.txt
+
+# Made when TAME runs from this folder. The settings hold passwords.
+/admin-password.txt
+/launcher-settings.*
+/update-log.txt
+/measure.txt
+/server/
+/servers/
+/steamcmd/
+/backups/
+/cluster/

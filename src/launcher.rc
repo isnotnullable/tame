@@ -1,0 +1,28 @@
+/* What goes into TAME.exe besides code. Explorer and a pinned button take the
+ * icon with the lowest number. */
+#include "resource.h"
+
+ICON_LAUNCHER ICON "launcher.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,9,0,0
+PRODUCTVERSION 0,9,0,0
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "TAME - ARK: Survival Ascended servers"
+            VALUE "FileVersion", "0.9.0 beta"
+            VALUE "OriginalFilename", "TAME.exe"
+            VALUE "ProductName", "TAME"
+            VALUE "ProductVersion", "0.9.0 beta"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

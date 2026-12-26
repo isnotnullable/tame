@@ -1,0 +1,36 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build TAME
+        shell: cmd
+        run: call build.bat < nul
+      - name: Build the tests
+        shell: cmd
+        run: call tests\build-tests.bat < nul
+      # The "cost" tests measure speed and memory, which a shared machine cannot do fairly.
+      - name: Run the tests
+        shell: cmd
+        run: |
+          copy /y TAME.exe tests\ark-launcher-tests\
+          tests\ark-launcher-tests\tests.exe settings_ run_ carry_ damaged_ log_ backup_ several_ window_ schedule_
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TAME
+          path: |
+            TAME.exe
+            1-Install-or-Update-Server.bat
+            LICENSE
+            THIRD-PARTY.txt
