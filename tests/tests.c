@@ -1099,7 +1099,7 @@ static void test_backup_pruning(void) {
     put("backups\\server-1\\my own notes\\keep.txt", "mine");
     put("backups\\server-1\\2026-01-01_00-00-00_mine\\keep.txt", "mine");
     s->backup_keep = 3;
-    world("now");
+    world("a newer one");                           /* a file of the same size and time counts as the same world */
     CHECK(backed_up(s, BACKUP_AUTO));
     for (i = 0; i < backup_count(s); i++) {
         const BackupWhy why = backup_get(s, i)->why;
