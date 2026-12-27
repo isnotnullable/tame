@@ -5,8 +5,8 @@
 ICON_LAUNCHER ICON "launcher.ico"
 
 1 VERSIONINFO
-FILEVERSION 0,9,0,0
-PRODUCTVERSION 0,9,0,0
+FILEVERSION 0,9,1,0
+PRODUCTVERSION 0,9,1,0
 FILEOS 0x40004L
 FILETYPE 0x1L
 BEGIN
@@ -15,10 +15,10 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "TAME - ARK: Survival Ascended servers"
-            VALUE "FileVersion", "0.9.0 beta"
+            VALUE "FileVersion", "0.9.1 beta"
             VALUE "OriginalFilename", "TAME.exe"
             VALUE "ProductName", "TAME"
-            VALUE "ProductVersion", "0.9.0 beta"
+            VALUE "ProductVersion", "0.9.1 beta"
         END
     END
     BLOCK "VarFileInfo"

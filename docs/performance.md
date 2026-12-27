@@ -11,6 +11,10 @@ It compares cost only, not features: the other launchers can do things that TAME
 **TAME 0.9.0 itself was not measured.** The figures are from a development build
 of the day before its release, and TAME has changed since.
 
+**The `-gpu` rows are history.** That option had the graphics card draw the window. It
+was removed in 0.9.1, because it took far more memory to save very little processor
+time. TAME now always draws the way the plain "TAME" rows were measured.
+
 ## Results
 
 Measured on 26 December 2026 (UTC). Lower is better. Processor use is in percent
@@ -21,7 +25,7 @@ of **one core**, so 1% here is about 0.016% of that whole 64-thread processor.
 | | Processor, window open | Processor, minimised | Wakeups a second, open | Private memory | Working set | Graphics memory |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | TAME | 0.08% | 0.07% | 1.5 | 3.1 MB | 13.4 MB | 0 |
-| TAME with `-gpu` | 0.23% | 0.18% | 72.6 | 57.5 MB | 37.4 MB | 24.5 MB |
+| TAME with `-gpu` (removed) | 0.23% | 0.18% | 72.6 | 57.5 MB | 37.4 MB | 24.5 MB |
 | ARK Ascended Server Manager | **0.04%** | **0.04%** | 13.5 | 25.2 MB | 49.3 MB | 0 |
 | ASA Server Manager | 0.17% | 0.14% | 42.9 | 8.3 MB | 22.7 MB | 0 |
 
@@ -30,8 +34,8 @@ of **one core**, so 1% here is about 0.016% of that whole 64-thread processor.
 | | Processor, window open | Processor, minimised | Wakeups a second, open | Private memory | Working set | Graphics memory |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | TAME | 0.82% | 0.11% | 38.5 | 3.8 MB | 16.3 MB | 0 |
-| TAME with `-gpu` | **0.35%** | 0.21% | 68.7 | 58.4 MB | 38.4 MB | 24.5 MB |
-| ARK Ascended Server Manager | 0.47% | 0.14% | 57.1 | 25.5 MB | 50.1 MB | 0 |
+| TAME with `-gpu` (removed) | 0.35% | 0.21% | 68.7 | 58.4 MB | 38.4 MB | 24.5 MB |
+| ARK Ascended Server Manager | **0.47%** | 0.14% | 57.1 | 25.5 MB | 50.1 MB | 0 |
 | ASA Server Manager | 4.80% | 4.54% | 502.0 | 14.4 MB | 31.8 MB | 0 |
 
 ### Time to the first window
@@ -41,14 +45,13 @@ One start each, in the same run, so take these as rough.
 | | Nothing set up | Watching a server |
 | --- | ---: | ---: |
 | TAME | 0.16 s | 0.17 s |
-| TAME with `-gpu` | 0.32 s | 0.27 s |
+| TAME with `-gpu` (removed) | 0.32 s | 0.27 s |
 | ARK Ascended Server Manager | 2.53 s | 2.17 s |
 | ASA Server Manager | 0.58 s | 0.49 s |
 
 ### What this says
 
-- **TAME used the least memory**, as long as it draws without the graphics card,
-  which is the default. With `-gpu` it used the most.
+- **TAME used the least memory.** With `-gpu`, which is gone now, it used the most.
 - **ARK Ascended Server Manager used the least processor time with nothing set up**,
   about half of what TAME used.
 - **ARK Ascended Server Manager also used less than TAME with the window open and a

@@ -1511,6 +1511,19 @@ static void close_launcher(Opened *o) {
     CloseHandle(o->process);
 }
 
+/* Shortcuts from before 0.9.1 may still say who draws the window. */
+static void test_window_opens_with_options_that_are_gone(void) {
+    static const char *const GONE[] = { "-gpu", "-nogpu" };
+    int i;
+    put(OURS, PLAIN);
+    for (i = 0; i < 2; i++) {
+        Opened o;
+        if (!open_launcher(&o, GONE[i])) return;
+        CHECK(o.hwnd != NULL);
+        close_launcher(&o);
+    }
+}
+
 static int only_it(void *user, DWORD *pids) { pids[0] = ((Opened *)user)->pid; return 1; }
 
 static void cost_line(const char *format, ...) {
@@ -1553,7 +1566,7 @@ static void test_cost_start_and_idle(void) {
     int i;
     put(OURS, PLAIN);
     for (i = 0; i < 4; i++) {
-        if (!open_launcher(&o, "-nogpu")) return;
+        if (!open_launcher(&o, "")) return;
         if (!o.hwnd) { CHECK(!"it opens"); close_launcher(&o); return; }
         if (!i) first = o.ms;
         if (o.ms < best) best = o.ms;
@@ -1578,7 +1591,7 @@ static void test_cost_eight_servers(void) {
         snprintf(text + strlen(text), sizeof text - strlen(text), "[server %d]\r\nname=S%d\r\nport=%d\r\nrcon_port=%d\r\nadmin_password=testpw1\r\n", i, i, 37777 + i * 10, 37020 + i);
     }
     put(OURS, text);
-    if (!open_launcher(&o, "-nogpu")) return;
+    if (!open_launcher(&o, "")) return;
     Sleep(2000);
     cost(&o, "open, eight servers", 5000, 0.3, 9);
     close_launcher(&o);
@@ -1608,7 +1621,7 @@ static void test_cost_running_with_a_busy_log(void) {
     Opened o;
     NEED(start_and_wait(s));
     core_save_all();
-    if (!open_launcher(&o, "-nogpu")) return;
+    if (!open_launcher(&o, "")) return;
     Sleep(2000);
     cost(&o, "open, a server runs", 6000, 1.2, 7);
     g_writing = 1;
@@ -1649,7 +1662,7 @@ static void test_cost_does_not_grow(void) {
     memset(&first, 0, sizeof first);
     NEED(start_and_wait(s));
     core_save_all();
-    if (!open_launcher(&o, "-nogpu")) return;
+    if (!open_launcher(&o, "")) return;
     if (!o.hwnd) { CHECK(!"it opens"); close_launcher(&o); return; }
     g_writing = 1;
     writer = CreateThread(NULL, 0, write_much, NULL, 0, NULL);
@@ -1732,7 +1745,7 @@ static void test_cost_in_use(void) {
     NEED(start_and_wait(s));
     core_save_all();
     for (i = 0; i < 10; i++) append_lines("Added Explorer Note Entry: \"DEARJANE\" took 0.5 seconds at x=100", 100, 1);
-    if (!open_launcher(&o, "-nogpu")) return;
+    if (!open_launcher(&o, "")) return;
     if (!o.hwnd) { CHECK(!"it opens"); close_launcher(&o); return; }
     SetWindowPos(o.hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
     GetCursorPos(&before);
@@ -1771,7 +1784,7 @@ static void test_cost_of_a_frame(void) {
     Opened o;
     put(OURS, PLAIN);
     DeleteFileA(at("measure.txt"));
-    if (!open_launcher(&o, "-nogpu -measure")) return;
+    if (!open_launcher(&o, "-measure")) return;
     WaitForSingleObject(o.process, 30000);
     close_launcher(&o);
     text = get("measure.txt", NULL);
@@ -1802,7 +1815,7 @@ static const Test TESTS[] = {
     T(schedule_when_it_is_due), T(schedule_settings_are_kept), T(schedule_updates_and_restarts), T(schedule_only_when_there_is_an_update),
     T(schedule_failed_update_still_starts), T(schedule_players_are_warned), T(schedule_admin_answers), T(schedule_nobody_answers),
     T(schedule_no_admin_is_left_to_ask), T(schedule_unsaved_world_is_left_alone), T(schedule_odd_situations),
-    T(window_opens_resizes_and_closes),
+    T(window_opens_resizes_and_closes), T(window_opens_with_options_that_are_gone),
     T(cost_start_and_idle), T(cost_eight_servers), T(cost_running_with_a_busy_log), T(cost_in_use), T(cost_does_not_grow), T(cost_of_a_frame)
 };
 

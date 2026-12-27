@@ -45,8 +45,6 @@ enum { ATTR_DARK_MODE = 20, ATTR_CORNERS = 33, ATTR_BORDER_COLOUR = 34, CORNERS_
 static struct {
     HWND     hwnd;
     float    scale;             /* 1 at 96 DPI */
-    int      on_gpu;            /* the graphics card draws, and not the processor */
-    UINT     resize_w, resize_h;    /* a new size for the graphics card to take before the next frame */
     int      focused;
     int      ui_ready;
     int      log_shown;         /* the window is as wide as that needs */
@@ -175,24 +173,13 @@ static void fit_log(void) {
 }
 
 /* `all`: draw it all, and not only what has changed. Returns whether the picture
- * is another one now. The graphics card cannot tell, so that it always is. */
+ * is another one now. */
 static int frame(int show, int all) {
-    int changed = 1;
+    int changed;
     app.drawing = 1;
-    if (app.on_gpu && app.resize_w && app.resize_h) gpu_resize(app.resize_w, app.resize_h);
-    app.resize_w = app.resize_h = 0;
     ui_new_frame();
     ui_build(app.focused, &app.layout);
-    if (app.on_gpu) {
-        float colour[4];
-        ui_backdrop(colour);
-        if (gpu_begin(colour)) {
-            ui_draw_on_gpu();
-            if (show) gpu_present();
-        }
-    } else {
-        changed = soft_draw(show ? app.hwnd : NULL, all);
-    }
+    changed = soft_draw(show ? app.hwnd : NULL, all);
     if (app.layout.close) PostMessageW(app.hwnd, WM_CLOSE, 0, 0);
     if (app.layout.minimize) PostMessageW(app.hwnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);
     fit_log();
@@ -214,7 +201,7 @@ static void pace(void) {
     const double least = app.only_mouse ? PACE_MOUSE : PACE;
     int tries = 0;
     do {
-        if (app.on_gpu ? tries > 0 : FAILED(DwmFlush())) Sleep(10);
+        if (FAILED(DwmFlush())) Sleep(10);
         else if (tries >= 4) Sleep(1);      /* it does not wait here */
         tries++;
     } while (now_ms() - app.drawn_at < least);
@@ -289,8 +276,6 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_SIZE:
         /* The main loop rests while an edge is being dragged. */
         app.draw_all = 1;
-        app.resize_w = (UINT)LOWORD(lp);
-        app.resize_h = (UINT)HIWORD(lp);
         if (wp != SIZE_MINIMIZED && app.ui_ready && !app.drawing && IsWindowVisible(hwnd)) frame(1, 1);
         return 0;
     case WM_PAINT: {                        /* Windows lost the picture, or a part of it */
@@ -417,16 +402,8 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show) {
     app.focused = 1;
     first_size(app.hwnd);
 
-    /* The processor draws, unless the graphics card is asked for and works. */
-    app.on_gpu = told(cmd, "-gpu") && !told(cmd, "-nogpu") && gpu_start(app.hwnd);
-    ui_create(app.scale, app.on_gpu);
-    if (app.on_gpu && !ui_attach(app.hwnd, gpu_device(), gpu_context())) {
-        ui_destroy();
-        gpu_stop();
-        app.on_gpu = 0;
-        ui_create(app.scale, 0);
-    }
-    if (!app.on_gpu && !ui_attach(app.hwnd, NULL, NULL)) {
+    ui_create(app.scale);
+    if (!ui_attach(app.hwnd)) {
         ui_destroy();
         return fail(L"Could not start the interface.");
     }
@@ -497,6 +474,5 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show) {
     app.ui_ready = 0;
     ui_detach();
     ui_destroy();
-    if (app.on_gpu) gpu_stop();
     return 0;
 }

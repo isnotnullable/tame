@@ -5,7 +5,7 @@ ARK: Survival Ascended dedicated server on Windows.
 
 ![TAME with a running server](docs/tame.png)
 
-> **Beta, version 0.9.0.** It works, but expect rough edges. See
+> **Beta, version 0.9.1.** It works, but expect rough edges. See
 > [what has been tested](#what-has-been-tested), and keep a copy of any world
 > you care about somewhere else.
 

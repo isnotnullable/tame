@@ -1,5 +1,5 @@
 # name|program|arguments|stand-in server to start first|PROGRAMDATA to give it
 # Paths are from the folder of compare.exe, and the last three may be empty.
 # Copy ArkAscendedServer.exe to where the launcher expects its server.
-TAME, nothing set up|tame-idle\TAME.exe|-nogpu||
-TAME, watching a server|tame-watching\TAME.exe|-nogpu|tame-watching\server\ShooterGame\Binaries\Win64\ArkAscendedServer.exe|
+TAME, nothing set up|tame-idle\TAME.exe|||
+TAME, watching a server|tame-watching\TAME.exe||tame-watching\server\ShooterGame\Binaries\Win64\ArkAscendedServer.exe|

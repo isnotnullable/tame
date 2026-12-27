@@ -13,8 +13,8 @@ set "HERE=%CD%"
 set "OUT=TAME.exe"
 set "LOG=build-log.txt"
 set "DEFINES=IMGUI_IMPL_WIN32_DISABLE_GAMEPAD"
-set "C_FILES=src\main.c src\core.c src\options.c src\share.c src\rcon.c src\console.c src\backup.c src\schedule.c src\gpu.c"
-set "CPP_FILES=src\ui.cpp src\ui_log.cpp src\ui_soft.cpp src\ui_win32.cpp src\theme.cpp third_party\imgui\imgui.cpp third_party\imgui\imgui_draw.cpp third_party\imgui\imgui_tables.cpp third_party\imgui\imgui_widgets.cpp third_party\imgui\imgui_impl_win32.cpp third_party\imgui\imgui_impl_dx11.cpp"
+set "C_FILES=src\main.c src\core.c src\options.c src\share.c src\rcon.c src\console.c src\backup.c src\schedule.c"
+set "CPP_FILES=src\ui.cpp src\ui_log.cpp src\ui_soft.cpp src\ui_win32.cpp src\theme.cpp third_party\imgui\imgui.cpp third_party\imgui\imgui_draw.cpp third_party\imgui\imgui_tables.cpp third_party\imgui\imgui_widgets.cpp third_party\imgui\imgui_impl_win32.cpp"
 set "RESULT=1"
 
 if not exist build mkdir build

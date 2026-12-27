@@ -850,7 +850,7 @@ void ui_rescale(float scale) {
     ImGui::GetStyle() = st;
 }
 
-void ui_create(float scale, int on_gpu) {
+void ui_create(float scale) {
     ImGuiIO *io;
 
     IMGUI_CHECKVERSION();
@@ -859,7 +859,7 @@ void ui_create(float scale, int on_gpu) {
     io->IniFilename = NULL;
     io->LogFilename = NULL;
     /* How much a pixel is covered is all that ui_soft.cpp needs. */
-    if (!on_gpu) io->Fonts->TexDesiredFormat = ImTextureFormat_Alpha8;
+    io->Fonts->TexDesiredFormat = ImTextureFormat_Alpha8;
     io->Fonts->AddFontDefaultVector();
     ui_rescale(scale);
     ui.group = SHOW_POPULAR;
