@@ -13,8 +13,7 @@
  * ui.cpp       the panels, in C-style C++ because Dear ImGui is C++
  * ui_log.cpp   the log in colour, and copying from it
  * ui_soft.cpp  draws the panels with the processor alone
- * gpu.c        draws them with the graphics card instead, in C
- * ui_win32.cpp hands the window and the graphics device to Dear ImGui
+ * ui_win32.cpp hands the window to Dear ImGui
  * theme.cpp    the look, taken from White Room
  *
  * Text is UTF-8 everywhere in this interface, and paths are UTF-16. */
@@ -316,8 +315,8 @@ typedef struct UiLayout {
     int   busy;                 /* a text cursor is blinking: draw again soon */
 } UiLayout;
 
-/* `scale` is 1 at 96 DPI. `on_gpu`: the graphics card is going to draw. */
-void        ui_create(float scale, int on_gpu);
+/* `scale` is 1 at 96 DPI. */
+void        ui_create(float scale);
 void        ui_destroy(void);
 void        ui_rescale(float scale);
 
@@ -325,7 +324,7 @@ void        ui_rescale(float scale);
  * out, so that the rest keeps its width. */
 float       ui_width(float now, int with_log);
 
-/* One frame of the interface. Call ui_new_frame before it and ui_draw after. */
+/* One frame of the interface. Call ui_new_frame before it and soft_draw after. */
 void        ui_build(int focused, UiLayout *out);
 
 /* Whether something that is shown has changed since this was last asked. */
@@ -351,26 +350,12 @@ void        soft_start(void);
 int         soft_draw(void *hwnd, int all);    /* whether anything was drawn */
 void        soft_stop(void);
 
-/* ---- gpu.c ----------------------------------------------------------- */
-
-/* Drawing with the graphics card. `window` is an HWND, and the device and the
- * context are an ID3D11Device and its ID3D11DeviceContext. */
-int         gpu_start(void *window);
-void        gpu_stop(void);
-void       *gpu_device(void);
-void       *gpu_context(void);
-void        gpu_resize(unsigned w, unsigned h);
-int         gpu_begin(const float colour[4]);
-void        gpu_present(void);
-
 /* ---- ui_win32.cpp ---------------------------------------------------- */
 
-/* Without a device, the processor draws. False when Dear ImGui could not use
- * what it was given. */
-int         ui_attach(void *window, void *device, void *context);
+/* `window` is an HWND. False when Dear ImGui could not use it. */
+int         ui_attach(void *window);
 void        ui_detach(void);
 void        ui_new_frame(void);
-void        ui_draw_on_gpu(void);
 
 /* Give a window message to the interface. Not 0 when it was taken. */
 intptr_t    ui_message(void *window, unsigned msg, uintptr_t wp, intptr_t lp);
