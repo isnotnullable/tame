@@ -18,8 +18,7 @@ ARK: Survival Ascended dedicated server on Windows.
 - **Daily restarts and updates** that warn players in chat, and can ask an admin first.
 - **Up to eight servers** that share one installation, each with its own world and settings.
 
-It is one `.exe` of about 1 MB with nothing to install. On the Windows PC where it
-was measured, it used about 4 MB of memory.
+It is one `.exe` of about 1 MB with nothing to install.
 
 ## Screenshots
 
@@ -32,6 +31,21 @@ was measured, it used about 4 MB of memory.
 | ![Advanced page](docs/advanced.png) | |
 
 The server in the pictures is a made-up one.
+
+## How light is it?
+
+While watching one server, on one PC:
+
+| | Memory | Processor, window open | Processor, minimised |
+| --- | ---: | ---: | ---: |
+| TAME | **3.8 MB** | 0.82% | **0.11%** |
+| ARK Ascended Server Manager 2.4.1 | 25.5 MB | **0.47%** | 0.14% |
+| ASA Server Manager 0.5.3 | 14.4 MB | 4.80% | 4.54% |
+
+Processor use is in percent of one core. This was a single run with a stand-in for ARK's
+server, on 26 December 2026, with a TAME build from shortly before 0.9.0. With no
+server set up, ARK Ascended Server Manager used the least processor time: 0.04% against
+TAME's 0.08%. [All results, the method and how to repeat it](docs/performance.md).
 
 ## Get started
 

@@ -5,6 +5,9 @@
 /tests/obj/
 /tests/ark-launcher-tests/
 /tests/test-log.txt
+/tests/compare/*.exe
+/tests/compare/targets.txt
+/tests/compare/cpu-results.txt
 
 # Made when TAME runs from this folder. The settings hold passwords.
 /admin-password.txt

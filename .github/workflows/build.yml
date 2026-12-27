@@ -20,6 +20,9 @@ jobs:
       - name: Build the tests
         shell: cmd
         run: call tests\build-tests.bat < nul
+      - name: Build the comparison tool
+        shell: cmd
+        run: call tests\compare\build.bat
       # The "cost" tests measure speed and memory, which a shared machine cannot do fairly.
       - name: Run the tests
         shell: cmd

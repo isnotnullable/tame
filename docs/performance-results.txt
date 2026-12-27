@@ -1,0 +1,340 @@
+Processor: AMD Ryzen Threadripper 2990WX 32-Core Processor (64 threads)
+Graphics: NVIDIA GeForce GTX 1080 Ti
+ARK or its server running at the start: no
+
+Checking the tool against programs whose load is known
+  real load 0.10%: measured 0.112% by cycles, 1.248% by processor time  ok
+  real load 1.00%: measured 1.025% by cycles, 1.249% by processor time  ok
+  real load 5.00%: measured 5.019% by cycles, 6.250% by processor time  ok
+  The cycle figures can be trusted.
+
+TAME before, nothing set up
+  window: "TAME - ARK: Survival Ascended servers", after 1079 ms
+  window open, 30 s, 1 process
+    processor, by cycles     2.048 % of one core
+    processor, by time       2.240 % of one core
+    wakeups                  66.164 a second
+    private memory           60.121 MB
+    working set              44.180 MB
+    objects                  629 handles, 12 GDI, 17 USER
+    graphics card            0.009 %
+    graphics memory          24.469 MB dedicated
+                             1.512 MB shared
+    thread TAME.exe                                                         1.824%     3.5 wakeups/s
+    thread nvwgf2umx.dll                                                    0.116%     2.4 wakeups/s
+    thread nvwgf2umx.dll                                                    0.106%    60.2 wakeups/s
+    thread CRYPT32.dll                                                      0.001%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     1.899 % of one core
+    processor, by time       1.926 % of one core
+    wakeups                  62.605 a second
+    private memory           60.078 MB
+    working set              44.207 MB
+    objects                  631 handles, 12 GDI, 17 USER
+    graphics card            0.000 %
+    graphics memory          24.469 MB dedicated
+                             1.512 MB shared
+    thread TAME.exe                                                         1.793%     1.9 wakeups/s
+    thread nvwgf2umx.dll                                                    0.104%    60.7 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+TAME before, watching a server
+  window: "TAME - ARK: Survival Ascended servers", after 467 ms
+  window open, 30 s, 1 process
+    processor, by cycles     4.954 % of one core
+    processor, by time       4.686 % of one core
+    wakeups                  250.234 a second
+    private memory           61.395 MB
+    working set              44.922 MB
+    objects                  630 handles, 12 GDI, 17 USER
+    graphics card            0.251 %
+    graphics memory          24.469 MB dedicated
+                             2.695 MB shared
+    thread TAME.exe                                                         3.333%   110.0 wakeups/s
+    thread nvwgf2umx.dll                                                    1.527%    80.0 wakeups/s
+    thread nvwgf2umx.dll                                                    0.092%    60.2 wakeups/s
+    thread CRYPT32.dll                                                      0.001%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     2.085 % of one core
+    processor, by time       1.822 % of one core
+    wakeups                  63.547 a second
+    private memory           61.320 MB
+    working set              44.914 MB
+    objects                  632 handles, 12 GDI, 17 USER
+    graphics card            0.000 %
+    graphics memory          24.469 MB dedicated
+                             2.695 MB shared
+    thread TAME.exe                                                         1.986%     2.1 wakeups/s
+    thread nvwgf2umx.dll                                                    0.097%    61.4 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+TAME now, nothing set up
+  window: "TAME - ARK: Survival Ascended servers", after 163 ms
+  window open, 30 s, 1 process
+    processor, by cycles     0.082 % of one core
+    processor, by time       0.156 % of one core
+    wakeups                  1.467 a second
+    private memory           3.090 MB
+    working set              13.418 MB
+    objects                  145 handles, 12 GDI, 11 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread TAME.exe                                                         0.080%     1.5 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     0.071 % of one core
+    processor, by time       0.104 % of one core
+    wakeups                  0.733 a second
+    private memory           3.059 MB
+    working set              13.410 MB
+    objects                  145 handles, 12 GDI, 11 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread TAME.exe                                                         0.070%     0.7 wakeups/s
+    thread ntdll.dll                                                        0.001%     0.0 wakeups/s
+
+TAME now with -gpu, nothing set up
+  window: "TAME - ARK: Survival Ascended servers", after 320 ms
+  window open, 30 s, 1 process
+    processor, by cycles     0.234 % of one core
+    processor, by time       0.208 % of one core
+    wakeups                  72.632 a second
+    private memory           57.520 MB
+    working set              37.355 MB
+    objects                  599 handles, 12 GDI, 15 USER
+    graphics card            0.003 %
+    graphics memory          24.469 MB dedicated
+                             1.500 MB shared
+    thread TAME.exe                                                         0.104%     5.9 wakeups/s
+    thread nvwgf2umx.dll                                                    0.102%    64.4 wakeups/s
+    thread nvwgf2umx.dll                                                    0.023%     1.8 wakeups/s
+    thread nvwgf2umx.dll                                                    0.003%     0.5 wakeups/s
+    thread CRYPT32.dll                                                      0.001%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     0.176 % of one core
+    processor, by time       0.208 % of one core
+    wakeups                  65.337 a second
+    private memory           57.418 MB
+    working set              37.309 MB
+    objects                  599 handles, 12 GDI, 15 USER
+    graphics card            0.000 %
+    graphics memory          24.469 MB dedicated
+                             1.500 MB shared
+    thread nvwgf2umx.dll                                                    0.102%    64.5 wakeups/s
+    thread TAME.exe                                                         0.072%     0.8 wakeups/s
+    thread ntdll.dll                                                        0.001%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.001%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+TAME now, watching a server
+  window: "TAME - ARK: Survival Ascended servers", after 171 ms
+  window open, 30 s, 1 process
+    processor, by cycles     0.821 % of one core
+    processor, by time       1.145 % of one core
+    wakeups                  38.548 a second
+    private memory           3.773 MB
+    working set              16.285 MB
+    objects                  173 handles, 12 GDI, 13 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread TAME.exe                                                         0.815%    38.5 wakeups/s
+    thread ntdll.dll                                                        0.002%     0.1 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     0.105 % of one core
+    processor, by time       0.104 % of one core
+    wakeups                  1.966 a second
+    private memory           3.773 MB
+    working set              16.285 MB
+    objects                  173 handles, 12 GDI, 13 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread TAME.exe                                                         0.105%     2.0 wakeups/s
+
+TAME now with -gpu, watching a server
+  window: "TAME - ARK: Survival Ascended servers", after 268 ms
+  window open, 30 s, 1 process
+    processor, by cycles     0.354 % of one core
+    processor, by time       0.417 % of one core
+    wakeups                  68.699 a second
+    private memory           58.352 MB
+    working set              38.371 MB
+    objects                  599 handles, 12 GDI, 15 USER
+    graphics card            0.006 %
+    graphics memory          24.469 MB dedicated
+                             1.980 MB shared
+    thread TAME.exe                                                         0.169%     3.8 wakeups/s
+    thread nvwgf2umx.dll                                                    0.107%    62.7 wakeups/s
+    thread nvwgf2umx.dll                                                    0.077%     2.1 wakeups/s
+    thread CRYPT32.dll                                                      0.000%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     0.210 % of one core
+    processor, by time       0.260 % of one core
+    wakeups                  64.918 a second
+    private memory           58.250 MB
+    working set              38.324 MB
+    objects                  599 handles, 12 GDI, 15 USER
+    graphics card            0.000 %
+    graphics memory          24.469 MB dedicated
+                             1.980 MB shared
+    thread nvwgf2umx.dll                                                    0.106%    62.9 wakeups/s
+    thread TAME.exe                                                         0.103%     2.0 wakeups/s
+    thread ntdll.dll                                                        0.001%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+ARK Ascended SM, nothing set up
+  window: "ARK: Survival Ascended Server Manager", after 2526 ms
+  window open, 30 s, 2 processes
+    processor, by cycles     0.044 % of one core
+    processor, by time       0.052 % of one core
+    wakeups                  13.460 a second
+    private memory           25.211 MB
+    working set              49.262 MB
+    objects                  314 handles, 65 GDI, 221 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread ARK-ASA-Manager.exe                                              0.040%    12.5 wakeups/s
+    thread tcl86t.dll                                                       0.001%     1.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 2 processes
+    processor, by cycles     0.043 % of one core
+    processor, by time       0.104 % of one core
+    wakeups                  13.799 a second
+    private memory           25.074 MB
+    working set              49.188 MB
+    objects                  314 handles, 65 GDI, 221 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread ARK-ASA-Manager.exe                                              0.040%    12.8 wakeups/s
+    thread tcl86t.dll                                                       0.001%     1.0 wakeups/s
+    thread ntdll.dll                                                        0.001%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+ARK Ascended SM, watching a server
+  window: "ARK: Survival Ascended Server Manager", after 2174 ms
+  window open, 30 s, 2 processes
+    processor, by cycles     0.469 % of one core
+    processor, by time       0.469 % of one core
+    wakeups                  57.128 a second
+    private memory           25.496 MB
+    working set              50.066 MB
+    objects                  328 handles, 65 GDI, 221 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread ARK-ASA-Manager.exe                                              0.410%    40.3 wakeups/s
+    thread ARK-ASA-Manager.exe                                              0.039%    14.3 wakeups/s
+    thread ucrtbase.dll                                                     0.016%     1.6 wakeups/s
+    thread tcl86t.dll                                                       0.001%     1.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 2 processes
+    processor, by cycles     0.142 % of one core
+    processor, by time       0.104 % of one core
+    wakeups                  31.892 a second
+    private memory           25.277 MB
+    working set              49.992 MB
+    objects                  328 handles, 65 GDI, 221 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread ARK-ASA-Manager.exe                                              0.085%    14.3 wakeups/s
+    thread ARK-ASA-Manager.exe                                              0.039%    14.9 wakeups/s
+    thread ucrtbase.dll                                                     0.015%     1.7 wakeups/s
+    thread tcl86t.dll                                                       0.001%     1.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+ASA Server Manager, nothing set up
+  window: "ASA Server Maneger (ASASM):Ver.0.5.3.3162", after 579 ms
+  window open, 30 s, 1 process
+    processor, by cycles     0.165 % of one core
+    processor, by time       0.156 % of one core
+    wakeups                  42.948 a second
+    private memory           8.328 MB
+    working set              22.691 MB
+    objects                  180 handles, 34 GDI, 24 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread AsaServerManegerWin.exe                                          0.163%    42.9 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     0.144 % of one core
+    processor, by time       0.208 % of one core
+    wakeups                  32.093 a second
+    private memory           8.301 MB
+    working set              22.676 MB
+    objects                  180 handles, 34 GDI, 24 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread AsaServerManegerWin.exe                                          0.143%    32.1 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+ASA Server Manager, watching a server
+  window: "ASA Server Maneger (ASASM):Ver.0.5.3.3162", after 487 ms
+  window open, 30 s, 1 process
+    processor, by cycles     4.796 % of one core
+    processor, by time       4.999 % of one core
+    wakeups                  501.983 a second
+    private memory           14.383 MB
+    working set              31.844 MB
+    objects                  183 handles, 656 GDI, 1198 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread AsaServerManegerWin.exe                                          4.834%   502.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+  minimised, 30 s, 1 process
+    processor, by cycles     4.539 % of one core
+    processor, by time       4.634 % of one core
+    wakeups                  502.036 a second
+    private memory           14.352 MB
+    working set              31.828 MB
+    objects                  184 handles, 655 GDI, 1199 USER
+    graphics card            0.000 %
+    graphics memory          0.000 MB dedicated
+                             0.000 MB shared
+    thread AsaServerManegerWin.exe                                          4.538%   502.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+    thread ntdll.dll                                                        0.000%     0.0 wakeups/s
+
+SUMMARY (processor: percent of one core, by cycles)
+                                                  open minimised  wakeups/s  memory MB     gpu MB
+TAME before, nothing set up                      2.048     1.899       66.2       60.1       24.5
+TAME before, watching a server                   4.954     2.085      250.2       61.4       24.5
+TAME now, nothing set up                         0.082     0.071        1.5        3.1        0.0
+TAME now with -gpu, nothing set up               0.234     0.176       72.6       57.5       24.5
+TAME now, watching a server                      0.821     0.105       38.5        3.8        0.0
+TAME now with -gpu, watching a server            0.354     0.210       68.7       58.4       24.5
+ARK Ascended SM, nothing set up                  0.044     0.043       13.5       25.2        0.0
+ARK Ascended SM, watching a server               0.469     0.142       57.1       25.5        0.0
+ASA Server Manager, nothing set up               0.165     0.144       42.9        8.3        0.0
+ASA Server Manager, watching a server            4.796     4.539      502.0       14.4        0.0
+
+Finished.
