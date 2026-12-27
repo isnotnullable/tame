@@ -18,7 +18,22 @@ ARK: Survival Ascended dedicated server on Windows.
 - **Daily restarts and updates** that warn players in chat, and can ask an admin first.
 - **Up to eight servers** that share one installation, each with its own world and settings.
 
-It is one `.exe` of about 1 MB with nothing to install.
+## No third-party installs
+
+TAME is one `.exe` of about 1 MB. It needs no .NET, Visual C++ runtime or other
+third-party software, only what comes with 64-bit Windows 10 or 11.
+
+It does include third-party code, built into the `.exe`:
+
+- [Dear ImGui](https://github.com/ocornut/imgui) draws the window. It brings Sean
+  Barrett's stb libraries (stb_rectpack, stb_textedit and stb_truetype) and the font
+  ProggyForever.
+- The [MinGW-w64](https://www.mingw-w64.org) and gcc runtimes are in the download from Releases.
+
+Their licenses are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
+
+The ARK server is separate. **Install server** downloads it with Valve's SteamCMD,
+and it can need [two Microsoft runtimes](#if-the-server-closes-straight-away) of its own.
 
 ## Screenshots
 
@@ -63,7 +78,9 @@ with nobody on it.
    Allow it through the firewall when Windows asks. The first start takes a few
    minutes.
 
-If the server closes straight away, install Microsoft's Visual C++ 2013
+### If the server closes straight away
+
+ARK's server, not TAME, can need two runtimes that Windows may lack. Install Microsoft's Visual C++ 2013
 Redistributable (x64) and DirectX End-User Runtimes (June 2010).
 
 ### Join it
